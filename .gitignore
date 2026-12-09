@@ -1,0 +1,11 @@
+*.log 
+*.env
+*.env.local
+.vscode/
+firebase-servise-account.json
+*.class
+.DS_Store
+Thumbs.db
+node_modules/
+dist/
+target/

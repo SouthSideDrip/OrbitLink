@@ -1,0 +1,15 @@
+services:
+  database:
+    image: postgres:17
+    container_name: orbitlink_db
+    environment:
+      - POSTGRES_DB=orbitlink
+      - POSTGRES_USER=orbitlink_user
+      - POSTGRES_PASSWORD=${DB_PASSWORD}
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+volumes:
+  postgres_data:
