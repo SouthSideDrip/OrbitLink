@@ -1,0 +1,286 @@
+.hero {
+    position: relative;
+    min-height: calc(100vh - 80px);
+    width: 100%;
+
+    display: flex;
+    align-items: center;
+
+    padding: 0 5%;
+    overflow: hidden;
+
+    background-image: url('/images/earth.webp');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.hero-satellite {
+    position: absolute;
+    top: 8%;
+    right: 5%;
+    width: 48%;
+    z-index: 2;
+    animation: satelliteFloat 8s ease-in-out infinite;
+}
+
+.hero-satellite img {
+    width: 100%;
+    display: block;
+}
+
+
+.hero-galaxy {
+
+    position: absolute;
+    top: 15%;
+    width: 15%;
+    left: 38%;
+    z-index: 1;
+    opacity: 0.6;
+    transform: rotate(-20deg);
+    animation: galaxyFloat 16s ease-in-out infinite;
+}
+
+.hero-galaxy img{
+    width: 100%;
+    display: block;
+    animation: galaxyGlow 8s ease-in-out infinite;
+
+}
+
+.hero-content {
+    position: relative;
+    z-index: 3;
+    max-width: 650px;
+}
+
+.hero-content h1 {
+    font-size: clamp(48px, 6vw, 96px);
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: -3px;
+    margin: 0;
+}
+.hero-content h1 span {
+    display: block;
+    color: #a8d8ff;
+}
+.hero-content p {
+    font-size: 20px;
+    color: rgba(255, 255, 255, 0.75);
+    max-width: 520px;
+    margin: 24px 0 32px;
+    line-height: 1.6;
+}
+
+.hero-actions{
+    display: flex;
+    align-items: center;
+    gap: 24px;
+}
+
+.hero-primary{
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background-color: var(--primary-color);
+    color: white;
+    padding: 16px 28px;
+    border-radius: 30px;
+    font-size: 16px;
+    font-weight: 500;
+    text-decoration: none;
+    transition: transform 0.3s ease;
+}
+
+.hero-primary:hover{
+    transform: translateY(-3px ) scale(1.05);
+}
+
+
+
+.hero-secondary{
+            display: inline-flex;
+            gap: 10px;
+            align-items: center;
+            color:white;
+            font-size: 16px;
+            font-weight: 500;
+            text-decoration: none;
+            transition: color 0.3s ease;
+}
+
+
+
+.hero-secondary:hover{
+   color: var(--accent-color);
+}
+.hero-secondary svg {
+    transition: transform 0.3s ease;
+}
+
+.hero-secondary:hover svg {
+    transform: scale(1.15);
+}
+
+
+.hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+
+    background-image: url('/images/earth-night.webp');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    pointer-events: none;
+    z-index: 0;
+
+    animation: dayNightCycle 30s ease-in-out infinite;
+}
+
+
+@keyframes dayNightCycle {
+    0%, 100% {
+        opacity: 0;
+    }
+
+    50% {
+        opacity: 0.65;
+    }
+}
+
+
+
+@keyframes satelliteFloat{
+    0% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-15px);
+    }
+
+    100% {
+        transform: translateY(0);
+    }
+
+}
+
+@keyframes galaxyFloat {
+    0% {
+        transform: translateY(0) rotate(-20deg) ;
+        opacity: 0.5;
+    }
+    50% {
+        transform: translateY(-8px) rotate(-20deg);
+        opacity: 0.75;
+    }
+
+    100% {
+        transform: translateY(0px) rotate(-20deg);
+        opacity: 0.5;
+    }
+}
+
+
+@keyframes galaxyGlow {
+    0% {
+    filter: brightness(1) drop-shadow(0 0 5px #678cff);
+    }
+    50% {
+    filter: brightness(1.5) drop-shadow(0 0 20px #678cff);
+    }
+    100% {
+    filter: brightness(1) drop-shadow(0 0 5px  #678cff);
+    }
+}
+
+@keyframes fadeUp{
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.hero-content h1 {
+    animation: fadeUp 1s ease-out 0.5s both;
+}
+
+.hero-content p {
+
+    animation: fadeUp 1s ease-out 0.25s both;
+}
+
+.hero-actions {
+    animation: fadeUp 1s ease-out 0.5 both;
+}
+
+
+
+@media (max-width: 768px) {
+
+    .hero {
+        min-height: calc(100svh - 100px);
+        padding: 0 6%;
+        justify-content: center;
+        text-align: center;
+    }
+
+    .hero-satellite {
+        width: 65%;
+        top: 5%;
+        right: 8%;
+    }
+
+    .hero-galaxy {
+        width: 22%;
+        top: 10%;
+        left: 4%;
+    }
+
+    .hero-content {
+        width: 100%;
+    }
+
+    .hero-content h1 {
+        font-size: clamp(36px, 10vw, 52px);
+        letter-spacing: -2px;
+    }
+
+    .hero-content p {
+        font-size: 16px;
+        line-height: 1.5;
+        margin: 20px auto 24px;
+        max-width: 340px;
+        position: relative;
+        bottom: 30px;
+    }
+
+    .hero-actions {
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 16px;
+    }
+
+    .hero-primary {
+        padding: 14px 20px;
+        font-size: 14px;
+    }
+
+    .hero-secondary {
+        font-size: 14px;
+        text-shadow: 0 2px 6px black;
+        background-color: rgba(3,5,8,0.6);
+        backdrop-filter: blur(10px);
+        padding: 12px 16px;
+        border-radius: 30px;
+    }
+}
