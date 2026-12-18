@@ -1,5 +1,6 @@
 package com.orbitlink.service;
 import com.orbitlink.repository.UserRepository;
+import com.orbitlink.entity.Role;
 import com.orbitlink.entity.UserEntity;
 import com.orbitlink.dto.UserDTO;
 import org.springframework.stereotype.Service;
@@ -35,6 +36,12 @@ public class UserService {
             UserEntity newUser = new UserEntity(firebaseUid,name , email);
             UserEntity savedUser = userRepository.save(newUser);
             return convertToDTO(savedUser);
+
         }
+
+        public boolean isAdmin(String firebaseUid){
+            return userRepository.existsByFirebaseUidAndRole(firebaseUid, Role.ADMIN );
+        }
+
     
 }
