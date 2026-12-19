@@ -1,0 +1,29 @@
+.services {
+    padding: 100px 5%;
+    background-color: var(--background-color);
+}
+
+.services h2 {
+    font-size: clamp(32px, 4vw, 56px);
+    font-weight: 600;
+    letter-spacing: -2px;
+    margin-bottom: 48px;
+}
+
+.services-grid{
+    display: grid;
+    grid-template-columns: repeat(3,minmax(0,1fr));
+    gap: 28px;
+}
+
+@media (max-width :1024px){
+    .services-grid {
+        grid-template-columns: repeat(2,1fr);
+    }
+}
+
+@media (max-width : 768px){
+    .services-grid{
+        grid-template-columns: 1fr;
+    }
+}
