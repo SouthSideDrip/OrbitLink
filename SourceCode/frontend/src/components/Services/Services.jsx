@@ -7,7 +7,7 @@ function Services() {
     const [services, setServices] = useState([])
     const [loading, setLoading] = useState(true)
     const [error, setError] = useState(null)
-    
+
     useEffect(() => {
 
     fetch('http://localhost:8080/api/services')
@@ -19,8 +19,13 @@ function Services() {
             return response.json()
         })
         .then(data => {
-            setServices(data)
-        })
+            const sortedServices = [...data].sort(
+            (a, b) => a.id - b.id
+         )
+
+            setServices(sortedServices)
+    })
+
         .catch(error => {
             setError(error.message)
         })
@@ -29,7 +34,7 @@ function Services() {
         })
 
 }, [])
-    
+
     return (
         <section className="services" id="services">
             <h2>Satellite Services
@@ -52,7 +57,7 @@ function Services() {
                         />
             ))}
             </div>
-            
+
         </section>
     )
 }
