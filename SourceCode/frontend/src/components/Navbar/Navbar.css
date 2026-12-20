@@ -211,3 +211,89 @@
     }
 }
 
+.navbar-account-link {
+    background: transparent;
+    border: none;
+
+    color: rgba(255, 255, 255, 0.75);
+
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 500;
+
+    white-space: nowrap;
+    cursor: pointer;
+    padding: 0;
+
+    transition: color 0.3s ease;
+}
+
+.navbar-account-link:hover {
+    color: white;
+}
+
+.admin-link {
+    color: var(--accent-color);
+}
+
+.navbar-links a {
+    white-space: nowrap;
+}
+
+@media (min-width: 769px) and (max-width: 1250px) {
+
+    .navbar-links {
+        gap: 16px;
+    }
+
+    .navbar-links a,
+    .navbar-account-link {
+        font-size: 14px;
+    }
+
+    .navbar-actions {
+        gap: 10px;
+    }
+
+    .navbar-logo {
+        font-size: 22px;
+    }
+}
+
+@media (max-width: 1050px) {
+
+    .menu-button {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .navbar-links {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+
+        display: flex;
+        flex-direction: column;
+
+        gap: 24px;
+        padding: 32px 0;
+
+        background-color: rgba(3, 5, 8, 0.97);
+
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(-15px);
+
+        transition: opacity 0.3s ease,
+                    transform 0.3s ease,
+                    visibility 0.3s ease;
+    }
+
+    .navbar-links.active {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0);
+    }
+}

@@ -30,7 +30,7 @@ public class ServiceService {
 
     }
     public List<ServiceDTO> getActiveServices(){
-        return serviceRepository.findByIsActiveTrue()
+        return serviceRepository.findByIsActiveTrueOrderByIdAsc()
         .stream()
         .map(this::convertToDTO)
         .toList();

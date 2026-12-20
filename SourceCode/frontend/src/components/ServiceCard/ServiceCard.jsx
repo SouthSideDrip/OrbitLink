@@ -1,66 +1,112 @@
 import './ServiceCard.css'
-import { useEffect, useRef, useState } from 'react'
 
-function ServiceCard({ service ,index }) {
+import {
+    useEffect,
+    useRef,
+    useState,
+    useContext
+} from 'react'
+
+import { StoreContext } from '../../store/StoreContext.js'
+
+function ServiceCard({ service, index = 0 }) {
+
+    const { add } = useContext(StoreContext)
 
     const cardRef = useRef(null)
-    const [isVisible,setIsVisible] = useState(false)
+
+    const [isVisible, setIsVisible] = useState(false)
+
     useEffect(() => {
-    const observer = new IntersectionObserver((entries) => {
-        if (entries[0].isIntersecting) {
-            setIsVisible(true)
-            observer.disconnect()
-        }
-    }, { threshold: 0.2 })
 
-    observer.observe(cardRef.current)
+        const observer = new IntersectionObserver(
 
-    return () => observer.disconnect()
-}, [])
+            (entries) => {
+
+                if (entries[0].isIntersecting) {
+
+                    setIsVisible(true)
+
+                    observer.disconnect()
+                }
+            },
+
+            {
+                threshold: 0.2
+            }
+        )
+
+        observer.observe(cardRef.current)
+
+        return () => observer.disconnect()
+
+    }, [])
+
     return (
-        <article ref={cardRef} className={`service-card ${isVisible ? 'visible' : ''}`}
-        style={{ '--delay': `${index * 0.1}s` }}
+
+        <article
+            ref={cardRef}
+            className={`service-card ${isVisible ? 'visible' : ''}`}
+            style={{
+                '--delay': `${(index % 3) * 0.1}s`
+            }}
         >
 
             <div className="service-card-image">
+
                 <img
-                src={service.imageUrl}
-                alt={service.name}
-                loading="lazy"
+                    src={service.imageUrl}
+                    alt={service.name}
+                    loading="lazy"
                 />
+
             </div>
 
             <div className="service-card-content">
 
-             <h3>{service.name}</h3>
+                <h3>{service.name}</h3>
 
                 <p className="service-description">
                     {service.description}
                 </p>
 
-            <div className="service-details">
-                    <span>{service.durationMinutes} min</span>
-                    <span>{service.stock} available</span>
-            </div>
+                <div className="service-details">
 
-            <div className="service-card-footer">
-                <span className="service-price">
-                    ${service.price.toFixed(2)}
-                </span>
+                    <span>
+                        {service.durationMinutes} min
+                    </span>
 
-                <button className="add-cart-button"
+                    <span>
+                        {service.stock} available
+                    </span>
+
+                </div>
+
+                <div className="service-card-footer">
+
+                    <span className="service-price">
+                        ${Number(service.price).toFixed(2)}
+                    </span>
+
+                    <button
+                        type="button"
+                        className="add-cart-button"
                         disabled={service.stock <= 0}
-                        >
-                    {service.stock > 0 ? "Add to cart" : "Out of stock"}
-                </button>
+                        onClick={() => add(service)}
+                    >
+
+                        {service.stock > 0
+                            ? 'Add to cart'
+                            : 'Out of stock'}
+
+                    </button>
+
+                </div>
 
             </div>
 
-            </div>
         </article>
     )
-
-
 }
 
 export default ServiceCard

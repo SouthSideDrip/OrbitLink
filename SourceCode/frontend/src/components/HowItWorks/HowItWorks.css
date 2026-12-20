@@ -1,73 +1,110 @@
 .how-it-works {
-    padding: 40px 5% 100px;
+    position: relative;
+    padding: 40px 5% 110px;
     background-color: var(--background-color);
+    overflow: hidden;
 }
 
 .how-it-works h2 {
     font-size: clamp(32px, 4vw, 56px);
     font-weight: 600;
     letter-spacing: -2px;
-    margin: 0 0 60px;
+    margin: 0 0 64px;
+    color: white;
 }
 
-.steps-grid{
+.steps-grid {
     display: grid;
-    grid-template-columns: repeat(4,minmax(0, 1fr));
-    gap: 32px;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 40px;
 }
 
-.step-card{
+.step-card {
+    position: relative;
     display: flex;
     flex-direction: column;
-    position: relative;
     gap: 16px;
-    padding: 28px;
-    
+    padding: 0;
 }
 
 .step-number {
-    font-size: 64px;
-    font-weight: 700;
-    letter-spacing: -3px;
-    color: var(--primary-color);
-    line-height: 1;
-}
+    position: relative;
 
-.step-card h3{
-    min-height: 52px;
-    font-size: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 64px;
+    height: 64px;
+
+    border-radius: 50%;
+    border: 1px solid rgba(70, 150, 255, 0.35);
+
+    background: linear-gradient(
+        145deg,
+        rgba(45, 120, 255, 0.22),
+        rgba(45, 120, 255, 0.04)
+    );
+
+    color: #8ac5ff;
+
+    font-size: 26px;
     font-weight: 600;
-    letter-spacing: -0.5px;
-    margin: 0;
-    color: var(--text-color);
+    letter-spacing: -1px;
+
+    margin-bottom: 12px;
+
+    transition: transform 0.4s ease,
+                box-shadow 0.4s ease,
+                border-color 0.4s ease;
 }
 
-.step-card p {
-    font-size: 16px;
-    line-height: 1.6;
-    color: rgba(255, 255, 255, 0.65);
-    margin: 0;
+.step-card:hover .step-number {
+    transform: translateY(-5px);
+    border-color: #589fff;
+    box-shadow: 0 0 32px rgba(45, 120, 255, 0.3);
 }
 
 .step-card:not(:last-child)::after {
     content: "";
+
     position: absolute;
-    top: 60px;
-    left: 90px;
-    right: -32px;
+    top: 32px;
+    left: 84px;
+    right: -20px;
+
     height: 1px;
 
     background: linear-gradient(
         to right,
-        rgba(45, 120, 255, 0.8),
-        rgba(45, 120, 255, 0.15)
+        rgba(80, 155, 255, 0.65),
+        rgba(80, 155, 255, 0.08)
     );
 }
 
+.step-card h3 {
+    font-size: 21px;
+    font-weight: 600;
+    letter-spacing: -0.6px;
+    line-height: 1.3;
+    margin: 0;
 
-@media (max-width: 1024px) {
+    color: white;
+}
+
+.step-card p {
+    font-size: 16px;
+    line-height: 1.65;
+    margin: 0;
+
+    color: rgba(255, 255, 255, 0.62);
+}
+
+@media (max-width: 1100px) {
+
     .steps-grid {
-        grid-template-columns: repeat(2, 1fr);
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 48px 40px;
     }
 
     .step-card::after {
@@ -76,16 +113,58 @@
 }
 
 @media (max-width: 768px) {
-    .steps-grid {
-        grid-template-columns: 1fr;
-        gap: 16px;
-    }
 
     .how-it-works {
-        padding: 60px 5%;
+        padding: 40px 5% 80px;
+    }
+
+    .how-it-works h2 {
+        margin-bottom: 44px;
+    }
+
+    .steps-grid {
+        grid-template-columns: 1fr;
+        gap: 36px;
     }
 
     .step-card {
-        padding: 16px;
+        padding-left: 76px;
+        min-height: 64px;
+        gap: 8px;
+    }
+
+    .step-number {
+        position: absolute;
+        left: 0;
+        top: 0;
+
+        width: 52px;
+        height: 52px;
+        font-size: 22px;
+    }
+
+    .step-card:not(:last-child)::after {
+        display: block;
+        width: 1px;
+        height: auto;
+
+        top: 62px;
+        bottom: -26px;
+        left: 26px;
+        right: auto;
+
+        background: linear-gradient(
+            to bottom,
+            rgba(80, 155, 255, 0.55),
+            rgba(80, 155, 255, 0.1)
+        );
+    }
+
+    .step-card h3 {
+        font-size: 20px;
+    }
+
+    .step-card p {
+        font-size: 15px;
     }
 }

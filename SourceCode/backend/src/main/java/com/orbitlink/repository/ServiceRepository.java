@@ -13,7 +13,7 @@ public interface ServiceRepository
 
             List<ServiceEntity> findByFrequencyBand(String band);
 
-            List<ServiceEntity> findByIsActiveTrue();
+            List<ServiceEntity> findByIsActiveTrueOrderByIdAsc();
 
             List<ServiceEntity> findByIsActiveFalse();
 
