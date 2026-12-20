@@ -1,5 +1,12 @@
 # 🛰️ OrbitLink
+![Version](https://img.shields.io/badge/Version-v1.0.0-blue)
+![Status](https://img.shields.io/badge/Status-In%20Development-orange)
+![React](https://img.shields.io/badge/React-Frontend-61DAFB)
+![Spring Boot](https://img.shields.io/badge/Spring%20Boot-Backend-6DB33F)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-17-4169E1)
+![Docker](https://img.shields.io/badge/Docker-Enabled-2496ED)
 
+### Beyond Earth. Within Reach.
 ### Beyond Earth. Within Reach.
 
 OrbitLink is a full-stack satellite services e-commerce platform
