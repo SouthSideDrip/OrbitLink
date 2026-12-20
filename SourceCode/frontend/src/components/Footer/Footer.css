@@ -1,0 +1,63 @@
+.footer {
+    padding: 48px 5% 24px;
+    background-color: var(--background-color);
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.footer-top {
+    display: flex;
+    justify-content: center;
+    letter-spacing: 8px;
+}
+
+.footer-logo {
+    font-size: 22px;
+        gap: 8px;
+}
+
+.footer-links {
+    display: flex;
+    gap: 32px;
+}
+
+.footer-links a {
+    color: rgba(255, 255, 255, 0.65);
+    font-size: 15px;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.footer-links a:hover {
+    color: var(--accent-color);
+}
+
+.footer-github {
+    display: flex;
+    color: white;
+    transition: transform 0.3s ease, color 0.3s ease;
+}
+
+.footer-github:hover {
+    transform: scale(1.15);
+    color: var(--accent-color);
+}
+
+.footer-bottom {
+    margin-top: 40px;
+    padding-top: 24px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    text-align: center;
+    font-size: 14px;
+    color: rgba(255, 255, 255, 0.5);
+}
+
+@media (max-width: 768px) {
+    .footer-top {
+        flex-direction: column;
+        gap: 28px;
+    }
+
+    .footer-links {
+        gap: 20px;
+    }
+}

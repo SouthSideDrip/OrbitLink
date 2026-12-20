@@ -17,3 +17,7 @@ body {
   color: var(--text-color);
   font-family: Arial, sans-serif;
 }
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top:80px ;
+}
