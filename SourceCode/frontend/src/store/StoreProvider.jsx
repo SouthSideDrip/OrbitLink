@@ -53,12 +53,16 @@ const theme = createTheme({
 })
 
 const images = [
-    's-band',
+   's-band',
     'x-band',
     'telemetry',
     'ground-station',
     'uhf-band',
-    'ka-band'
+    'ka-band',
+    'l-band',
+    'ku-band',
+    'satellite-tracking',
+    'remote-sensing'
 ]
 
 const money = (value) => {
