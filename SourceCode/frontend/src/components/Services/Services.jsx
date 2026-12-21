@@ -1,4 +1,5 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect,useContext } from 'react'
+import { StoreContext } from '../../store/StoreContext'
 import './Services.css'
 import ServiceCard from '../ServiceCard/ServiceCard'
 
@@ -7,7 +8,8 @@ function Services() {
     const [services, setServices] = useState([])
     const [loading, setLoading] = useState(true)
     const [error, setError] = useState(null)
-
+    const { revision } = useContext(StoreContext)
+    
     useEffect(() => {
 
     fetch('http://localhost:8080/api/services')
@@ -18,14 +20,16 @@ function Services() {
 
             return response.json()
         })
+
+
         .then(data => {
             const sortedServices = [...data].sort(
-            (a, b) => a.id - b.id
-         )
+                (a, b) => a.id - b.id
+            )
 
             setServices(sortedServices)
-    })
-
+        })
+        
         .catch(error => {
             setError(error.message)
         })
@@ -33,8 +37,8 @@ function Services() {
             setLoading(false)
         })
 
-}, [])
-
+}, [revision])
+    
     return (
         <section className="services" id="services">
             <h2>Satellite Services
@@ -57,7 +61,7 @@ function Services() {
                         />
             ))}
             </div>
-
+            
         </section>
     )
 }

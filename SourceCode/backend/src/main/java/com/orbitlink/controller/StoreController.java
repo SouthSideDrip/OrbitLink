@@ -147,4 +147,15 @@ public class StoreController {
                 )
             );
     }
+    @PreAuthorize(
+        "@userService.isAdmin(authentication.name)"
+    )
+    @DeleteMapping("/admin/services/{id}")
+    public void deactivateService(
+        @PathVariable("id") long id
+    ) {
+
+        storeService.deactivateService(id);
+    }
+
 }

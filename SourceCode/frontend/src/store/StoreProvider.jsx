@@ -88,7 +88,7 @@ async function request(
     user,
     path,
     body,
-    method = 'POST'
+    method =  body ? 'POST' : 'GET'
 ) {
 
     const headers = {}
@@ -106,7 +106,7 @@ async function request(
 
     const response = await fetch(API + path, {
         headers,
-        method: body ? method : 'GET',
+        method,
         body: body ? JSON.stringify(body) : undefined
     })
 
@@ -1045,6 +1045,29 @@ export default function StoreProvider({ children }) {
                                                 type="submit"
                                             >
                                                 Update
+                                            </Button>
+                                            <Button
+                                                color="error"
+                                                variant="outlined"
+                                                disabled={busy}
+                                                type="button"
+                                                onClick={() => {
+
+                                                    const confirmed = window.confirm(
+                                                        `Are you sure you want to remove ${service.name}?`
+                                                    )
+
+                                                    if (!confirmed) return
+
+                                                    save(
+                                                        '/admin/services/' + service.id,
+                                                        undefined,
+                                                        'Service removed successfully.',
+                                                        'DELETE'
+                                                    )
+                                                }}
+                                            >
+                                                Remove
                                             </Button>
 
                                         </div>

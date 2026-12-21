@@ -364,4 +364,31 @@ public class StoreService {
             imageUrl
         );
     }
+
+    @Transactional
+    public void deactivateService(
+        long serviceId
+    ) {
+
+        if (serviceId <= 0) {
+
+            throw new ResponseStatusException(
+                BAD_REQUEST,
+                "Invalid service ID."
+            );
+        }
+
+        boolean updated =
+            storeRepository.deactivateService(
+                serviceId
+            );
+
+        if (!updated) {
+
+            throw new ResponseStatusException(
+                NOT_FOUND,
+                "Service not found or already inactive."
+            );
+        }
+    }
 }

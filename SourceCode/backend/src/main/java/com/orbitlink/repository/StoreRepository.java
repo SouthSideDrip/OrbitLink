@@ -272,5 +272,25 @@ public class StoreRepository {
             frequencyBand,
             imageUrl
         );
+
+
     }
+    
+     public boolean deactivateService(
+        long serviceId
+    ) {
+
+        String sql = """
+            UPDATE services
+            SET is_active = false
+            WHERE id = ?
+            AND is_active = true
+            """;
+
+        return db.update(
+            sql,
+            serviceId
+        ) == 1;
+    }
+
 }
