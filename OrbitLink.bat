@@ -1,4 +1,4 @@
-"@echo off
+@echo off
 setlocal
 cd /d "%~dp0"
 
@@ -64,4 +64,4 @@ if errorlevel 1 goto waitapp
 start "" http://localhost:5173
 
 echo OrbitLink is running.
-exit /b 0"
+exit /b 0
